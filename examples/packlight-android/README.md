@@ -47,6 +47,19 @@ If several devices are connected, use `assertum device select <id>` before recor
 
 ## Run the suite
 
+[Watch the recorded run](https://raw.githubusercontent.com/assertumai/assertum-examples/master/examples/packlight-android/docs/packlight-tests.mp4) · [MP4 in this repository](docs/packlight-tests.mp4)
+
+All 46 tests passed on [revision c60e45a](https://github.com/assertumai/assertum-examples/commit/c60e45aa705b88e56209e83e56d5b4f6cb6b9a3f). We captured the Android 17 emulator with `adb shell screenrecord` and matched each scenario to AndroidJUnitRunner timestamps. The silent video slows the UI footage to two-thirds speed, trims transitions between tests and holds the results for readability. Model and storage tests appear as report summaries.
+
+| Time | What to watch |
+| --- | --- |
+| 0:00 | Nine JVM model tests |
+| 0:06 | All 34 UI scenarios in execution order |
+| 1:24 | Pack a passport and check the completion message |
+| 1:53 | Swipe to the last item in the hiking list |
+| 2:19 | Three Android storage tests |
+| 2:23 | Combined results |
+
 Stop the recorder first if it is active. The script below builds both APKs, runs JVM tests and lint, installs on one device, and runs all saved UI tests followed by the storage checks. Set `ANDROID_SERIAL` to a device ID from `adb devices` if several are connected.
 
 ```sh
