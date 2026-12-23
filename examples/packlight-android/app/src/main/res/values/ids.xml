@@ -1,0 +1,8 @@
+<resources>
+    <item type="id" name="progress_label"/>
+    <item type="id" name="item_name"/>
+    <item type="id" name="add_item"/>
+    <item type="id" name="pack_item"/>
+    <item type="id" name="reset_list"/>
+    <item type="id" name="remaining_only"/>
+</resources>

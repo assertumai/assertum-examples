@@ -1,0 +1,25 @@
+{
+    "targetPlatform": "ANDROID",
+    "screensPath": "ui/screens",
+    "testsPath": "tests",
+    "workDirPath": "",
+    "androidConfig": {
+        "appStateBeforeRun": "clear",
+        "androidTestPackagePath": "app/src/androidTest/kotlin",
+        "appPackage": "ai.assertum.examples.packlight",
+        "activityFullName": "ai.assertum.examples.packlight.MainActivity",
+        "androidResourcesRImport": "ai.assertum.examples.packlight.R",
+        "recorderTestClassName": "RecorderTest",
+        "gradleProjectRootPath": ".",
+        "androidModule": "app",
+        "gradleConnectedAndroidTestTask": ":app:connectedDebugAndroidTest",
+        "gradleInstallDebugTask": ":app:installDebug",
+        "gradleInstallAndroidTestTask": ":app:installDebugAndroidTest",
+        "screenMirroringSource": "stream",
+        "useUnmergedTree": true,
+        "applicationId": "ai.assertum.examples.packlight",
+        "testApplicationId": "ai.assertum.examples.packlight.test",
+        "testInstrumentationRunner": "androidx.test.runner.AndroidJUnitRunner"
+    },
+    "strictPageObjectMode": true
+}
