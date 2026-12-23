@@ -24,7 +24,7 @@ class PackMultipleItemsTest {
             passportButton.click()
             addToBag("Camera")
             progressLabel.hasText("0 of 2 packed")
-            packItem2.click()
+            cameraCheckbox.click()
             progressLabel.hasText("1 of 2 packed")
         }
     }

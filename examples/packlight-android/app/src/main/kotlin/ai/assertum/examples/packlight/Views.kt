@@ -8,13 +8,12 @@ import android.text.InputFilter
 import android.text.InputType
 import android.view.Gravity
 import android.view.View
-import androidx.core.graphics.toColorInt
 import android.widget.*
 
-val ink = "#103F39".toColorInt()
-val muted = "#526B64".toColorInt()
-val mint = "#DAECE2".toColorInt()
-val paper = "#FFFEFA".toColorInt()
+val Context.ink get() = getColor(R.color.ink)
+val Context.muted get() = getColor(R.color.muted)
+val Context.mint get() = getColor(R.color.mint)
+val Context.paper get() = getColor(R.color.paper)
 
 fun Context.dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
@@ -47,14 +46,14 @@ fun Context.button(title: String, fill: Int = Color.TRANSPARENT, action: () -> U
     }
 
 fun Context.field() = EditText(this).apply {
-    hint = "Item name"
+    hint = getString(R.string.item_name)
     setTextColor(ink)
     setHintTextColor(muted)
     textSize = 17f
     setSingleLine()
     inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
     filters = arrayOf(InputFilter.LengthFilter(80))
-    background = panel(paper).apply { setStroke(dp(1), "#BCCDC4".toColorInt()) }
+    background = panel(paper).apply { setStroke(dp(1), getColor(R.color.outline)) }
     setPadding(dp(16), 0, dp(12), 0)
 }
 
@@ -68,3 +67,28 @@ fun LinearLayout.add(child: View, width: Int = -1, height: Int = -2, top: Int = 
         marginStart = context.dp(gap)
     })
 }
+
+fun Context.column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+
+fun Context.categoryName(category: Category) = getString(when (category) {
+    Category.OTHER -> R.string.other
+    Category.CLOTHES -> R.string.clothes
+    Category.TECH -> R.string.tech
+    Category.DOCUMENTS -> R.string.documents
+})
+
+fun Context.categoryPicker(selected: Category?, includeAll: Boolean, change: (Category?) -> Unit) =
+    Spinner(this).apply {
+        id = if (includeAll) R.id.search_category else R.id.category
+        contentDescription = getString(R.string.category)
+        val options = (if (includeAll) listOf(null) else emptyList()) + Category.entries
+        val titles = options.map { it?.let { categoryName(it) } ?: getString(R.string.all) }
+        adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, titles)
+        isSaveEnabled = false
+        setSelection(options.indexOf(selected))
+        onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) =
+                change(options[position])
+            override fun onNothingSelected(parent: AdapterView<*>) = Unit
+        }
+    }

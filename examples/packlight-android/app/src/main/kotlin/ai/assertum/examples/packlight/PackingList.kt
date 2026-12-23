@@ -1,13 +1,29 @@
 package ai.assertum.examples.packlight
 
-data class Item(val name: String, val packed: Boolean = false)
+data class Item(val name: String, val packed: Boolean = false, val category: Category = Category.OTHER)
 
 class PackingList(initial: List<Item> = emptyList()) {
     var items = initial
         private set
     val packed get() = items.count { it.packed }
 
-    fun visible(remainingOnly: Boolean) = if (remainingOnly) items.filterNot { it.packed } else items
+    fun visible(
+        remainingOnly: Boolean,
+        query: String = "",
+        category: Category? = null,
+        alphabetical: Boolean = false
+    ): List<Item> {
+        val term = query.trim()
+        val matches = items.filter {
+            (!remainingOnly || !it.packed) && (category == null || it.category == category) &&
+                it.name.contains(term, ignoreCase = true)
+        }
+        return if (alphabetical) matches.sortedBy { it.name.lowercase() } else matches
+    }
+
+    fun categorize(name: String, category: Category) {
+        items = items.map { if (it.name == name) it.copy(category = category) else it }
+    }
 
     fun add(input: String): Boolean {
         val name = input.trim()

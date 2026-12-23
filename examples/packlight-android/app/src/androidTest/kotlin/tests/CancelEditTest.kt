@@ -24,7 +24,7 @@ class CancelEditTest {
         PackingScreen {
             passportButton.click()
             editPassportButton.click()
-            passportEdittext.replaceText("ID card")
+            editName.replaceText("ID card")
             cancelButton.click()
             packItem.hasText("Passport")
         }

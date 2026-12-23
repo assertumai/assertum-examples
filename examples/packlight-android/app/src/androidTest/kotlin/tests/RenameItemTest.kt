@@ -25,8 +25,8 @@ class RenameItemTest {
             passportButton.click()
             packItem.click()
             editPassportButton.click()
-            passportEdittext.replaceText("Travel ID")
-            resetButton.click()
+            editName.replaceText("Travel ID")
+            confirmButton.click()
             packItem.hasText("Travel ID")
             progressLabel.hasText("1 of 1 packed")
         }

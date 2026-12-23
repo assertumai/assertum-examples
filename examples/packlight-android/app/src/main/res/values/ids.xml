@@ -5,4 +5,27 @@
     <item type="id" name="pack_item"/>
     <item type="id" name="reset_list"/>
     <item type="id" name="remaining_only"/>
+    <item type="id" name="trips"/>
+    <item type="id" name="trip_name"/>
+    <item type="id" name="new_trip"/>
+    <item type="id" name="trip_title"/>
+    <item type="id" name="trip_stats"/>
+    <item type="id" name="settings"/>
+    <item type="id" name="sort"/>
+    <item type="id" name="night"/>
+    <item type="id" name="russian"/>
+    <item type="id" name="guide"/>
+    <item type="id" name="guide_heading"/>
+    <item type="id" name="category"/>
+    <item type="id" name="search"/>
+    <item type="id" name="show_search"/>
+    <item type="id" name="search_category"/>
+    <item type="id" name="clear_filters"/>
+    <item type="id" name="edit_name"/>
+    <item type="id" name="completed"/>
+    <item type="id" name="total"/>
+    <item type="id" name="packed"/>
+    <item type="id" name="back"/>
+    <item type="id" name="title"/>
+    <item type="id" name="empty_result"/>
 </resources>

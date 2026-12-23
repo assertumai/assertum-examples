@@ -24,7 +24,7 @@ class ResetPackingTest {
             passportButton.click()
             packItem.click()
             resetList.click()
-            resetButton.click()
+            confirmButton.click()
             progressLabel.hasText("0 of 1 packed")
             packItem.hasText("Passport")
         }
