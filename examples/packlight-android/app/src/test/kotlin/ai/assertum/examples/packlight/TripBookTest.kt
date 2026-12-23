@@ -69,4 +69,12 @@ class TripBookTest {
         bag.reset()
         assertEquals(0, book.completed)
     }
+
+    @Test fun templateNamesAreChosenWhenCreatingTheTrip() {
+        book.create("Москва", Template.WORK, "ru")
+        val first = book.active
+        book.create("London", Template.WORK, "en")
+        assertEquals("Laptop", book.active.bag.items.first().name)
+        assertEquals("Ноутбук", first.bag.items.first().name)
+    }
 }

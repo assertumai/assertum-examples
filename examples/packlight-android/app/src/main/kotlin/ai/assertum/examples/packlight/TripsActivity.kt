@@ -108,7 +108,7 @@ class TripsActivity : PackActivity() {
         val dialog = builder.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val value = name.text.toString()
-            val valid = if (trip == null) book.create(value, template) else book.rename(trip, value)
+            val valid = if (trip == null) book.create(value, template, store.language) else book.rename(trip, value)
             if (valid) {
                 store.save(book)
                 dialog.dismiss()

@@ -2,27 +2,39 @@ package ai.assertum.examples.packlight
 
 enum class Category { OTHER, DOCUMENTS, CLOTHES, TECH }
 
-enum class Template(val entriesToPack: List<Item>) {
-    EMPTY(emptyList()),
-    BEACH(listOf(
-        Item("Passport", category = Category.DOCUMENTS),
-        Item("Swimsuit", category = Category.CLOTHES),
-        Item("Sunscreen"), Item("Sunglasses"), Item("Towel"),
-        Item("Charger", category = Category.TECH)
-    )),
-    WORK(listOf(
-        Item("Laptop", category = Category.TECH),
-        Item("Charger", category = Category.TECH),
-        Item("ID", category = Category.DOCUMENTS),
-        Item("Shirt", category = Category.CLOTHES)
-    )),
-    HIKE(listOf(
-        Item("Water"), Item("Map"), Item("First aid kit"),
-        Item("Rain jacket", category = Category.CLOTHES),
-        Item("Boots", category = Category.CLOTHES),
-        Item("Headlamp", category = Category.TECH),
-        Item("Trail mix"), Item("Compass")
-    ))
+// A template is copied once. Changing the UI language never renames a saved item.
+private class Suggestion(val english: String, val russian: String, val category: Category = Category.OTHER)
+
+enum class Template(private vararg val suggestions: Suggestion) {
+    EMPTY,
+    BEACH(
+        Suggestion("Passport", "Паспорт", Category.DOCUMENTS),
+        Suggestion("Swimsuit", "Купальник", Category.CLOTHES),
+        Suggestion("Sunscreen", "Солнцезащитный крем"),
+        Suggestion("Sunglasses", "Солнцезащитные очки"),
+        Suggestion("Towel", "Полотенце"),
+        Suggestion("Charger", "Зарядка", Category.TECH)
+    ),
+    WORK(
+        Suggestion("Laptop", "Ноутбук", Category.TECH),
+        Suggestion("Charger", "Зарядка", Category.TECH),
+        Suggestion("ID", "Удостоверение", Category.DOCUMENTS),
+        Suggestion("Shirt", "Рубашка", Category.CLOTHES)
+    ),
+    HIKE(
+        Suggestion("Water", "Вода"),
+        Suggestion("Map", "Карта"),
+        Suggestion("First aid kit", "Аптечка"),
+        Suggestion("Rain jacket", "Дождевик", Category.CLOTHES),
+        Suggestion("Boots", "Ботинки", Category.CLOTHES),
+        Suggestion("Headlamp", "Налобный фонарь", Category.TECH),
+        Suggestion("Trail mix", "Ореховая смесь"),
+        Suggestion("Compass", "Компас")
+    );
+
+    fun items(language: String) = suggestions.map {
+        Item(if (language == "ru") it.russian else it.english, category = it.category)
+    }
 }
 
 class Trip(var name: String, val bag: PackingList = PackingList())
@@ -45,10 +57,10 @@ class TripBook(
     private fun available(name: String, except: Trip? = null) =
         name.isNotEmpty() && trips.none { it !== except && it.name.equals(name, ignoreCase = true) }
 
-    fun create(input: String, template: Template = Template.EMPTY): Boolean {
+    fun create(input: String, template: Template = Template.EMPTY, language: String = "en"): Boolean {
         val name = input.trim()
         if (!available(name)) return false
-        active = Trip(name, PackingList(template.entriesToPack))
+        active = Trip(name, PackingList(template.items(language)))
         trips = trips + active
         return true
     }

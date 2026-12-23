@@ -22,4 +22,10 @@ adb -s "$serial" shell am instrument -w \
     -e listener tests.EmptyBagListener \
     -e class "$(IFS=,; echo "${classes[*]}")" \
     "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee "$report"
+
 grep -Fq "OK (${#classes[@]} tests)" "$report"
+adb -s "$serial" shell am instrument -w \
+    -e listener tests.EmptyBagListener \
+    -e class storage.TripStorageTest \
+    "$app.test/androidx.test.runner.AndroidJUnitRunner" | tee app/build/reports/storage.txt
+grep -Fq "OK (3 tests)" app/build/reports/storage.txt
