@@ -11,6 +11,8 @@ object PackingScreen : Screen<PackingScreen>() {
     val progressLabel = withId(R.id.progress_label)
     val itemName = withId(R.id.item_name)
     val addItem = withId(R.id.add_item)
+    val packItem = withId(R.id.pack_item)
+    val allPackedSafeTravels = withText("All packed. Safe travels!")
 
     fun addToBag(name: String) {
         itemName.replaceText(name)

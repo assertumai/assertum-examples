@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- The startup runtime is packaged in the app. AndroidX Test also
+             launches a helper activity in the separate test APK process. -->
+        <provider android:name="androidx.startup.InitializationProvider" tools:node="remove" />
+    </application>
+</manifest>

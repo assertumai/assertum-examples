@@ -1,0 +1,5 @@
+<resources>
+    <string name="progress">%1$d of %2$d packed</string>
+    <string name="remaining_only">Unpacked only</string>
+    <string name="edit_item">Edit %1$s</string>
+</resources>
