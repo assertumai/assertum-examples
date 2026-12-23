@@ -22,6 +22,7 @@ class DeleteLastItemTest {
     fun deleteLastItemTest() {
         PackingScreen {
             passportButton.click()
+            editPassportButton.click()
             deleteButton.click()
             progressLabel.hasText("0 of 0 packed")
         }

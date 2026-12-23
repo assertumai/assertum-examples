@@ -1,5 +1,9 @@
 package tests
 
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.hasErrorText
+
 import ai.assertum.examples.packlight.MainActivity
 import com.atiurin.ultron.core.compose.config.UltronComposeConfig
 import com.atiurin.ultron.core.compose.createUltronComposeRule
@@ -13,7 +17,7 @@ import ui.screens.PackingScreen
 
 /**
  * Test scenario:
- * Empty input keeps the list empty and suggestions visible.
+ * Empty or whitespace-only input keeps the list empty and suggestions visible.
  */
 class RejectEmptyItemTest {
     @get:Rule
@@ -25,6 +29,13 @@ class RejectEmptyItemTest {
             addItem.click()
             progressLabel.hasText("0 of 0 packed")
             startEssentials.isDisplayed()
+            onView(itemName).check(matches(hasErrorText("Enter an item")))
+
+            // CLI argument parsing trims whitespace. Pass it directly to the recorded step.
+            addToBag("   ")
+            itemName.hasText("   ")
+            progressLabel.hasText("0 of 0 packed")
+            onView(itemName).check(matches(hasErrorText("Enter an item")))
         }
     }
 

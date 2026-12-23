@@ -1,5 +1,9 @@
 package tests
 
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.hasErrorText
+
 import ai.assertum.examples.packlight.MainActivity
 import com.atiurin.ultron.core.compose.config.UltronComposeConfig
 import com.atiurin.ultron.core.compose.createUltronComposeRule
@@ -25,6 +29,7 @@ class RejectDuplicateTest {
             progressLabel.hasText("0 of 1 packed")
             packItem.hasText("Charger")
             itemName.hasText("charger")
+            onView(itemName).check(matches(hasErrorText("Already on the list")))
         }
     }
 

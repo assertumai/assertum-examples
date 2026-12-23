@@ -1,6 +1,17 @@
 # Packlight for Android
 
-Packlight saves one packing list on the device. Type an item or pick a suggestion, tap a row to pack it and use **Unpacked only** to see what remains. **Edit** lets you rename or delete an item. **Reset** clears checkmarks after confirmation and keeps the list for your next trip.
+Packlight keeps a packing list for each trip on your device. Add a passport, check it off, then open **Trips** to start a second list. Switching back restores the original list and its progress. A trip counts as complete when it has at least one item and every item is packed.
+
+<p>
+  <img src="docs/start.png" width="210" alt="Packing list and quick suggestions">
+  <img src="docs/editor.png" width="210" alt="Create a trip from a template">
+  <img src="docs/beach.png" width="210" alt="Beach checklist with categories">
+</p>
+
+- **Trips → New trip** creates an empty list or a copy of the Beach, Business or Hiking template. Use **Edit** beside a trip to rename or delete it. You always have at least one list.
+- **Edit** beside an item changes its name or category. **Find** combines a search term with a category. **Unpacked only** hides items that are ready. The counter always covers the entire trip.
+- **Reset** asks before removing checkmarks. It preserves the list. **Trips → Trip statistics** counts completed lists and packed items across trips.
+- **Trips → Settings** switches the theme, language and sort order. The first-run guide is optional and can be reopened in Settings.
 
 ## Start the app
 
@@ -34,20 +45,45 @@ assertum test run RejectDuplicateTest
 
 If several devices are connected, use `assertum device select <id>` before recording and pass `--device <id>` to each test run.
 
-| Generated test | Expected result |
-| --- | --- |
-| [PackPassportTest](app/src/androidTest/kotlin/tests/PackPassportTest.kt) | The count goes from 0 of 1 to 1 of 1 and the completion message appears. |
-| [RejectDuplicateTest](app/src/androidTest/kotlin/tests/RejectDuplicateTest.kt) | Adding Charger and then charger keeps the first spelling, one row and the rejected input for correction. |
+## Run the suite
 
-For a Gradle-only run, select the two classes explicitly. The third test class, [RecorderTest](app/src/androidTest/kotlin/tests/RecorderTest.kt), starts an interactive recorder and waits for the host.
+Stop the recorder first if it is active. The script below builds both APKs, runs JVM tests and lint, installs on one device, and runs all saved UI tests followed by the storage checks. Set `ANDROID_SERIAL` to a device ID from `adb devices` if several are connected.
 
 ```sh
-./gradlew :app:testDebugUnitTest :app:lintDebug
-./gradlew :app:connectedDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.class=tests.PackPassportTest,tests.RejectDuplicateTest
+./scripts/check.sh
 ```
 
-Open `app/build/reports/androidTests/connected/debug/index.html` for the device report.
+[check.sh](scripts/check.sh) selects the classes in [tests](app/src/androidTest/kotlin/tests/) and skips [RecorderTest](app/src/androidTest/kotlin/tests/RecorderTest.kt), which waits for a recording session. Each saved class contains one scenario. The script checks the reported count so a skipped class cannot silently pass. See `app/build/reports/packlight.txt` and `app/build/reports/storage.txt`.
+
+For the standard Android HTML report on a single emulator, run the Gradle task with the recorder excluded.
+
+```sh
+./gradlew :app:connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.notClass=tests.RecorderTest
+```
+
+Open `app/build/reports/androidTests/connected/debug/index.html` for the report. The generated tests can run without the Assertum host.
+
+## What to explore
+
+The suite includes 34 recorded UI scenarios, 9 model tests and 3 device storage tests. For a live walkthrough, start with the passport, then create a hiking trip and scroll to the compass.
+
+| Start with | What to look for |
+| --- | --- |
+| [PackPassportTest](app/src/androidTest/kotlin/tests/PackPassportTest.kt) | The generated `addToBag(name)` step combines typing and tapping Add. |
+| [PackMultipleItemsTest](app/src/androidTest/kotlin/tests/PackMultipleItemsTest.kt) | Two rows share the same ID. The camera matcher combines the row ID with its text. |
+| [RejectDuplicateRenameTest](app/src/androidTest/kotlin/tests/RejectDuplicateRenameTest.kt) | A conflicting edit leaves the dialog open. Cancelling leaves the original name in place. |
+| [FilterUnpackedTest](app/src/androidTest/kotlin/tests/FilterUnpackedTest.kt) | Hiding a packed passport leaves only the camera visible while the total stays at two. |
+| [NewTripTest](app/src/androidTest/kotlin/tests/NewTripTest.kt) | The scenario passes from PackingScreen through TripsScreen and TripEditor and back to the new list. |
+| [CompletedTripTest](app/src/androidTest/kotlin/tests/CompletedTripTest.kt) | The final assertions belong to StatisticsScreen and reflect the earlier packing actions. |
+| [ScrollToLastItemTest](app/src/androidTest/kotlin/tests/ScrollToLastItemTest.kt) | A swipe on the page reveals the compass. The test checks its visibility before tapping it and verifies its checked state. |
+| [CompleteWeekendTripTest](app/src/androidTest/kotlin/tests/CompleteWeekendTripTest.kt) | Pack two items, confirm completion, reset both and start packing again. |
+
+### Changes after recording
+
+The recordings provide the actions, assertions and screen objects. The checked-in Kotlin also includes reviewed edits. Dialog buttons with a shared Android ID use the name `confirmButton`. Selectors for the item editor and the camera row identify the intended field or row. [AlphabeticalOrderTest](app/src/androidTest/kotlin/tests/AlphabeticalOrderTest.kt) adds an Espresso position assertion to verify the order of two visible rows. [ItemCategoryTest](app/src/androidTest/kotlin/tests/ItemCategoryTest.kt) targets the spinner popup explicitly because it sits above a dialog. [DeleteLastItemTest](app/src/androidTest/kotlin/tests/DeleteLastItemTest.kt) restores the Edit action lost when the recorder disconnected. [ScrollToLastItemTest](app/src/androidTest/kotlin/tests/ScrollToLastItemTest.kt) waits for Android UI events to settle after a swipe so the first tap reaches the checkbox. The validation tests check Android error messages. [RejectEmptyItemTest](app/src/androidTest/kotlin/tests/RejectEmptyItemTest.kt) calls the recorded step with three literal spaces in Kotlin because the CLI treats a whitespace-only argument as missing.
+
+The [Kotlin model tests](app/src/test/kotlin/ai/assertum/examples/packlight/) exercise naming, filtering, sorting and template isolation. [TripStorageTest](app/src/androidTest/kotlin/storage/TripStorageTest.kt) uses the Android preferences and JSON implementations to verify reloads, settings and upgrades from the single-list app.
 
 ## Record your own scenario
 

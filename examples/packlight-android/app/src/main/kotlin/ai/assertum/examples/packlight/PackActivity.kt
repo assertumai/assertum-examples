@@ -30,7 +30,7 @@ abstract class PackActivity : ComponentActivity() {
     }
 
     protected fun showPage(content: View) {
-        val scroll = ScrollView(this).apply { addView(content) }
+        val scroll = ScrollView(this).apply { id = R.id.page_scroll; addView(content) }
         ViewCompat.setOnApplyWindowInsetsListener(scroll) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)

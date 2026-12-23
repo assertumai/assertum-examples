@@ -1,4 +1,5 @@
 <resources>
+    <item type="id" name="page_scroll"/>
     <item type="id" name="progress_label"/>
     <item type="id" name="item_name"/>
     <item type="id" name="add_item"/>
