@@ -47,7 +47,9 @@ If several devices are connected, use `assertum device select <id>` before recor
 
 ## Run the suite
 
-[Watch the recorded run](https://raw.githubusercontent.com/assertumai/assertum-examples/master/examples/packlight-android/docs/packlight-tests.mp4) · [MP4 in this repository](docs/packlight-tests.mp4)
+**Full test run** · 2 min 28 sec · [Download MP4 (6 MB)](https://raw.githubusercontent.com/assertumai/assertum-examples/master/examples/packlight-android/docs/packlight-tests.mp4)
+
+https://github.com/user-attachments/assets/57675e8c-d79d-47a5-9de8-cebcdbc19324
 
 All 46 tests passed on [revision c60e45a](https://github.com/assertumai/assertum-examples/commit/c60e45aa705b88e56209e83e56d5b4f6cb6b9a3f). We captured the Android 17 emulator with `adb shell screenrecord` and matched each scenario to AndroidJUnitRunner timestamps. The silent video slows the UI footage to two-thirds speed, trims transitions between tests and holds the results for readability. Model and storage tests appear as report summaries.
 

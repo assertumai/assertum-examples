@@ -6,7 +6,9 @@ Explore how to record actions in a working app, turn them into reusable Kotlin s
 
 Start with a trip template, sort and search your packing list, then see how many trips are ready. Packlight runs offline and needs no account or backend.
 
-**[Watch the full test run](https://raw.githubusercontent.com/assertumai/assertum-examples/master/examples/packlight-android/docs/packlight-tests.mp4)** · MP4 · 2 min 28 sec · 6 MB
+**Full test run** · 2 min 28 sec · [Download MP4 (6 MB)](https://raw.githubusercontent.com/assertumai/assertum-examples/master/examples/packlight-android/docs/packlight-tests.mp4)
+
+https://github.com/user-attachments/assets/57675e8c-d79d-47a5-9de8-cebcdbc19324
 
 Follow all 34 UI scenarios on the emulator alongside Kotlin excerpts. The opening and closing reports cover the 9 model tests and 3 storage tests.
 
